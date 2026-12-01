@@ -38,3 +38,35 @@ GDGoC 대전대학교 Collect & Create(C&C) 2026 오픈세션 실습 저장소�
 [LICENSE](LICENSE)(MIT)는 템플릿 코드에 적용돼요. 내가 쓴 소개·프로젝트 내용의 권리는 나에게 있고, 원하면 LICENSE의 이름을 내 이름으로 바꿔도 돼요.
 
 템플릿 색 일부는 Hallmark 테마를 참고했습니다. 자세한 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 보세요.
+
+## GeekNews Discord 알림
+
+GeekNews [RSS](https://news.hada.io/rss/news)에서 수집해 저장한 최신 글 5건을 Discord에 알립니다. 수집 결과와 이용 조건은 [collected.json](collected.json), [DATA_LICENSE.md](DATA_LICENSE.md)를 확인하세요. 알림 실행은 수집을 다시 하지 않으므로 저장된 결과가 오래되었을 수 있습니다.
+
+### 로컬 실행
+
+Python을 설치한 뒤 PowerShell에서 프로젝트 폴더로 이동하여 실행합니다. 표준 라이브러리만 사용합니다.
+
+```powershell
+python -m pip install -r requirements.txt
+python discord_bot.py
+```
+
+기본 실행은 미리보기입니다. 실제 전송은 `.env`에 `DISCORD_WEBHOOK_URL`을 설정하고 승인한 뒤 `python discord_bot.py --send`를 실행하세요. `.env`의 값은 공개하거나 커밋하지 마세요.
+
+### GitHub Actions 수동 실행
+
+1. 필요한 프로젝트 파일을 확인한 뒤 직접 Commit하고 기본 브랜치에 Push합니다. `.env`는 포함하지 않습니다.
+2. GitHub 저장소의 **Settings → Secrets and variables → Actions → New repository secret**에서 이름을 `DISCORD_WEBHOOK_URL`로 지정하고 값을 등록합니다.
+3. **Actions → Discord 알림 → Run workflow**에서 브랜치를 선택하고 **Run workflow**를 누릅니다.
+4. 실행 내역의 각 단계 로그와 Discord 채널을 확인합니다. 저장소에 있는 `collected.json`이 그대로 전송됩니다.
+
+### 자주 나는 오류
+
+- Webhook 설정이 없다는 메시지: 로컬 `.env` 또는 GitHub Repository Secret 설정을 확인하세요.
+- HTTP 401 또는 404: 새 Webhook을 만들고 설정을 갱신하세요.
+- HTTP 429: 안내된 시간 동안 기다리세요. 자동 재전송하지 않습니다.
+- 전송 결과가 불확실한 경우: 다시 실행하기 전에 Discord 채널을 확인하세요.
+- Actions에 실행 버튼이 없는 경우: 워크플로 파일이 기본 브랜치에 Push되었는지 확인하세요.
+
+다음 과제: 예약 실행으로 매일 자동 알림 받기 (수집처 이용 조건 확인 후)

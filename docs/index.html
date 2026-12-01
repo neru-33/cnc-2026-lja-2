@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 채우기: 탭 제목과 공유 설명 -->
+  <title>주안 · 포트폴리오</title>
+  <meta name="description" content="취직 시켜주세요 ㅠㅠ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="paper">
+    <!-- 신문 머리: 이름을 신문 제호처럼 -->
+    <header class="masthead">
+      <div class="topline">
+        <span>포트폴리오 · 제1호</span>
+        <nav aria-label="섹션 이동">
+          <a href="#about">소개</a><a href="#skills">도구</a><a href="#projects">프로젝트</a>
+        </nav>
+        <button type="button" data-mode-toggle aria-label="밝은 화면과 어두운 화면 전환">야간판</button>
+      </div>
+      <!-- 채우기: 이름 -->
+      <h1 class="title">주안</h1>
+      <!-- 채우기: 한 줄 소개 -->
+      <p class="deck">취직 시켜주세요 ㅠㅠ</p>
+    </header>
+
+    <!-- 1면: 소개 기사 + 인물 정보 상자 -->
+    <section class="front" id="about">
+      <article class="lead-story">
+        <h2 class="kicker">소개</h2>
+        <!-- 채우기: 내가 준 정보로 2~3문장. 첫 글자는 크게 보입니다 -->
+        <p class="dropcap">안녕하세요, 주안입니다. 클라우드 컴퓨팅과 백엔드 개발에 관심이 있으며 Terraform을 배우고 있습니다.</p>
+      </article>
+      <aside class="profile-box" aria-label="인물 정보">
+        <h2 class="box-title">인물 정보</h2>
+        <dl>
+          <dt>이름</dt><dd>주안</dd>
+          <!-- 채우기: 전공·관심 분야 -->
+          <dt>전공·관심</dt><dd>클라우드 컴퓨팅, 백엔드 개발</dd>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- 기술·도구: 목차처럼 두 단 -->
+    <section class="index" id="skills">
+      <h2 class="section-title">도구 목록</h2>
+      <div class="index-cols">
+        <div>
+          <h3>써 본 것</h3>
+          <ul>
+            <!-- 채우기: 써 본 도구를 한 줄씩 추가 -->
+            <li>AWS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>배우는 중</h3>
+          <ul>
+            <!-- 채우기: 배우는 중인 도구를 한 줄씩 추가 -->
+            <li>Terraform</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+<!-- 프로젝트: 기사 여러 단 -->
+    <section class="stories" id="projects">
+      <h2 class="section-title">프로젝트</h2>
+      <div class="story-grid">
+        <!-- 프로젝트 카드 시작: 이 블록을 복사해 아래에 붙이면 기사가 추가됩니다 -->
+        <article class="story">
+          <h3>포트폴리오 사이트를 직접 만들다</h3>
+          <p>AI와 함께 만든 내 포트폴리오 사이트.</p>
+          <p class="byline">역할 · 내용 작성</p>
+          <a href="./">사이트 보기</a>
+        </article>
+        <!-- 프로젝트 카드 끝 -->
+
+        <!-- 프로젝트 카드 시작 -->
+        <article class="story">
+          <h3>VoD 서비스 클라우드 인프라 구축</h3>
+          <p>멀티 AZ 이중화 아키텍처를 구축하고, 서버 한 대가 장애를 겪어도 서비스가 지속되는 것을 확인했습니다.</p>
+          <p class="byline">역할 · 아키텍처 설계 및 구축</p>
+        </article>
+        <!-- 프로젝트 카드 끝 -->
+      </div>
+    </section>
+
+</div>
+  <script src="script.js" defer></script>
+</body>
+</html>
